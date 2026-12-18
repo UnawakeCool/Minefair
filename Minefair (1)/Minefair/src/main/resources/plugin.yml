@@ -1,0 +1,24 @@
+name: Minefair
+version: 1.1.0
+main: dev.minefair.Minefair
+api-version: '1.21'
+description: Run in-game conventions with booths, a live schedule, a stamp passport, Craftcoins and cosmetics.
+commands:
+  fair:
+    description: Minefair main command
+    aliases: [minefair, mfair]
+    usage: /fair help
+  coins:
+    description: Check or spend your Craftcoins
+    aliases: [craftcoins]
+    usage: /coins
+permissions:
+  minefair.use:
+    description: Browse the schedule, teleport to booths and events, use the passport, shop and emotes
+    default: true
+  minefair.exhibit:
+    description: Claim and manage a booth
+    default: true
+  minefair.admin:
+    description: Create booths and events, give/take Craftcoins, bypass protection
+    default: op

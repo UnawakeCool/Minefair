@@ -1,0 +1,162 @@
+# Message prefix (MiniMessage format)
+prefix: "<gradient:#ffb347:#ffcc33><bold>Minefair</bold></gradient> <dark_gray>»</dark_gray> "
+
+# Time zone used for HH:mm event times. Leave empty to use the server's zone.
+# Example: "America/Toronto"
+timezone: ""
+
+# In these worlds nobody can build or break blocks except inside a booth
+# they own or have been trusted in. Admins (minefair.admin) bypass this.
+protected-worlds:
+  - fair
+
+booths:
+  # How many booths one player may claim (0 = unlimited)
+  max-per-player: 1
+  # Stretch each booth from bedrock to build limit so nobody builds over or under it
+  expand-vertical: true
+
+events:
+  # Minutes before an event starts when a reminder is broadcast
+  reminders-minutes: [10, 5, 1]
+
+# ---------------------------------------------------------------------------
+# Craftcoins
+# ---------------------------------------------------------------------------
+economy:
+  currency-name: "Craftcoins"
+  currency-name-singular: "Craftcoin"
+  # Paid the first time a visitor walks into a booth (they also get a passport stamp)
+  first-visit-reward: 10
+  # Paid when they come back to the same booth, at most once per cooldown (0 = never)
+  revisit-reward: 1
+  revisit-cooldown-minutes: 30
+  # Let players send coins to each other with /coins pay
+  allow-pay: true
+
+passport:
+  # Stamps needed for the visitor reward
+  stamps-required: 3
+  # Craftcoins paid once when a visitor completes their passport
+  reward-coins: 50
+  # Optional extra console commands run at the same time (%player% is replaced).
+  # Example: ["give %player% cake 1"]
+  reward-commands: []
+  reward-message: "<gold><bold>Passport complete!</bold></gold> <yellow>Thanks for visiting the fair!</yellow>"
+
+# ---------------------------------------------------------------------------
+# Cosmetics (bought in /fair shop with Craftcoins; price 0 = free for everyone)
+# ---------------------------------------------------------------------------
+cosmetics:
+  emote-radius: 24          # blocks; who sees the emote message
+  emote-cooldown-seconds: 3
+
+# Hats are worn in the helmet slot. Use any item Material. For LEATHER_HELMET you can
+# add a hex "color". Note: armor items (leather, golden, turtle) still give their normal
+# armor points; use heads or blocks if you want hats to be purely cosmetic.
+# The shop shows the first 18 hats and the first 18 emotes.
+hats:
+  party-red:
+    name: "Red Party Hat"
+    material: LEATHER_HELMET
+    color: "#e63946"
+    price: 0
+  party-blue:
+    name: "Blue Party Hat"
+    material: LEATHER_HELMET
+    color: "#3a86ff"
+    price: 25
+  shadow-cap:
+    name: "Shadow Cap"
+    material: LEATHER_HELMET
+    color: "#1d1d1d"
+    price: 40
+  turtle-shell:
+    name: "Turtle Shell"
+    material: TURTLE_HELMET
+    price: 50
+  creeper-head:
+    name: "Creeper Head"
+    material: CREEPER_HEAD
+    price: 60
+  gold-crown:
+    name: "Gold Crown"
+    material: GOLDEN_HELMET
+    price: 100
+  dragon-head:
+    name: "Dragon Head"
+    material: DRAGON_HEAD
+    price: 150
+
+# Emotes: animation is one of SWING (arm swings, repeat = how many), SPIN, JUMP, GALLOP, DAB, NONE.
+# particle must be a simple particle name (HEART, NOTE, HAPPY_VILLAGER, ...). sound is a vanilla key.
+# <player> in the message is replaced by the player's name.
+emotes:
+  wave:
+    name: "Wave"
+    icon: WHITE_BANNER
+    price: 0
+    message: "<gray>* <white><player></white> waves hello *"
+    animation: SWING
+    repeat: 3
+  clap:
+    name: "Clap"
+    icon: HONEYCOMB
+    price: 0
+    message: "<gray>* <white><player></white> applauds *"
+    animation: SWING
+    repeat: 6
+    sound: "entity.villager.celebrate"
+  love:
+    name: "Show Some Love"
+    icon: POPPY
+    price: 25
+    message: "<red>* <white><player></white> sends some love *"
+    animation: NONE
+    particle: HEART
+    particle-count: 8
+    sound: "entity.cat.purr"
+  cheer:
+    name: "Cheer"
+    icon: FIREWORK_ROCKET
+    price: 30
+    message: "<gold>* <white><player></white> cheers! *"
+    animation: JUMP
+    particle: HAPPY_VILLAGER
+    particle-count: 12
+    sound: "entity.firework_rocket.launch"
+  dance:
+    name: "Dance"
+    icon: NOTE_BLOCK
+    price: 60
+    message: "<light_purple>* <white><player></white> breaks into dance! *"
+    animation: SPIN
+    particle: NOTE
+    particle-count: 3
+    sound: "block.note_block.harp"
+
+  dab:
+    name: "Dab"
+    icon: FEATHER
+    price: 20
+    message: "<yellow>* <white><player></white> hits the dab *"
+    animation: DAB
+    particle: CRIT
+    particle-count: 10
+    sound: "entity.player.attack.crit"
+  gangnam-style:
+    name: "Gangnam Style"
+    icon: SADDLE
+    price: 80
+    message: "<light_purple>* <white><player></white> does the horse dance! *"
+    animation: GALLOP
+    particle: NOTE
+    particle-count: 3
+    sound: "block.note_block.cow_bell"
+
+# Sound keys (vanilla namespaced keys)
+sounds:
+  event-start: "entity.player.levelup"
+  reminder: "block.note_block.bell"
+  stamp: "entity.experience_orb.pickup"
+  purchase: "entity.villager.yes"
