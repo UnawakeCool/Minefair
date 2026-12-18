@@ -15,9 +15,17 @@ jobs:
           java-version: '21'
           cache: maven
       - name: Build
-        run: mvn -B -f Minefair/pom.xml package
+        run: |
+          POM=$(find . -name pom.xml | head -n 1)
+          if [ -z "$POM" ]; then
+            echo "No pom.xml found anywhere in the repo. Files present:"
+            find . -not -path './.git/*' | head -50
+            exit 1
+          fi
+          echo "Building with $POM"
+          mvn -B -f "$POM" package
       - name: Upload jar
         uses: actions/upload-artifact@v4
         with:
           name: Minefair-jar
-          path: Minefair/target/Minefair-*.jar
+          path: "**/target/Minefair-*.jar"
